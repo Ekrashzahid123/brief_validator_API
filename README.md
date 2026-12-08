@@ -49,6 +49,14 @@ brief_validator/
    - `project_details_consistency`: Title, timeline, and budget match between brief and package.
    - `no_information_loss`: Constraints and objectives are preserved without silent loss.
 
+### Generator Knowledge-Base Note
+In `app/package_generator.py` (`generate_package`), every generated `ProjectPackage` is synthesized deterministically from the validated `ProjectBrief` without inventing or modifying requirements or deliverables, and includes three baseline execution `assumptions`:
+- `"Client will provide timely access to necessary knowledge base source files and systems."`
+- `"Project delivery is bound strictly to the defined timeline and specified constraints."`
+- `"Scope additions outside listed deliverables require formal review and approval."`
+
+This knowledge-base source-access note is added as a standard baseline assumption across all generated packages (including `VAL-001` through `VAL-004` and custom briefs). Because `app/validator.py` evaluates the 8-point checks listed above rather than restricting `assumptions`, this baseline note remains consistent with validation and does not affect scoring. When `x-simulate-loss: true` (`simulate_loss=True`) is supplied, `generate_package` omits the final item from `requirements` so the validator's `requirements_coverage` check deterministically flags the omission (`FAIL`).
+
 ---
 
 ## Installation & Setup
